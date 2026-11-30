@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b32" />
+  <title>MintBill — Mobile shop billing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="US Mobiles billing"><span class="brand-icon">US</span><span>US <span class="brand-light">Mobiles</span></span></a>
+    <div class="top-actions"><span class="today" id="today"></span><button class="nav-button" id="databaseBtn">▤ <span>Database</span></button><button class="icon-button" id="settingsBtn" title="Shop settings" aria-label="Shop settings">⚙</button></div>
+  </header>
+  <main class="layout" id="billingPage">
+    <section class="work-area">
+      <div class="page-heading"><div><p class="eyebrow">POINT OF SALE</p><h1>New bill</h1><p class="muted">Create a quick invoice for your customer.</p></div><span class="invoice-chip">INVOICE <b id="invoiceNo">#0001</b></span></div>
+      <div class="panel customer-panel">
+        <div class="section-title"><span class="step">01</span><h2>Customer details</h2><span class="optional">OPTIONAL</span></div>
+        <div class="form-grid"><label>Customer name<input id="customerName" placeholder="e.g. Rahul Sharma" autocomplete="name" /></label><label>Phone number<div class="phone-field"><span>+91</span><input id="customerPhone" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel" /></div></label></div>
+      </div>
+      <div class="panel items-panel">
+        <div class="section-title"><span class="step">02</span><h2>Items</h2><span class="item-count" id="itemCount">0 items</span></div>
+        <div class="add-row"><label class="product-input">Product or service<input id="productName" list="productSuggestions" placeholder="e.g. Phone case, screen guard…" /><datalist id="productSuggestions"></datalist></label><label class="price-input">Price (₹)<input id="productPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></label><label class="qty-input">Qty<input id="productQty" type="number" min="1" step="1" value="1" inputmode="numeric" /></label><button class="add-button" id="addItem">＋ <span>Add item</span></button></div>
+        <div class="table-wrap"><table><thead><tr><th>ITEM</th><th>PRICE</th><th>QTY</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody id="itemsBody"></tbody></table><div class="empty-state" id="emptyState"><span class="empty-icon">＋</span><b>Your bill is empty</b><span>Add your first product above to get started.</span></div></div>
+        <div class="custom-item-row"><button id="discountToggle" class="text-button">＋ Add discount</button><button id="taxToggle" class="text-button">＋ Add GST</button></div>
+        <div class="adjustments hidden" id="adjustments"><label id="discountField" class="hidden">Discount (₹)<input id="discount" type="number" min="0" value="0" inputmode="decimal" /></label><label id="taxField" class="hidden">GST (%)<input id="tax" type="number" min="0" max="100" value="18" inputmode="decimal" /></label></div>
+      </div>
+      <div class="panel payment-panel"><div class="section-title"><span class="step">03</span><h2>Payment method</h2></div><div class="payment-options"><label class="payment-option selected"><input type="radio" name="payment" value="UPI" checked /><span class="pay-icon">▦</span><span><b>UPI</b><small>PhonePe, GPay, etc.</small></span><span class="radio-dot"></span></label><label class="payment-option"><input type="radio" name="payment" value="Cash" /><span class="pay-icon">₹</span><span><b>Cash</b><small>Paid in cash</small></span><span class="radio-dot"></span></label><label class="payment-option"><input type="radio" name="payment" value="Card" /><span class="pay-icon">▰</span><span><b>Card</b><small>Credit or debit</small></span><span class="radio-dot"></span></label><label class="payment-option"><input type="radio" name="payment" value="Due" /><span class="pay-icon">◷</span><span><b>Pay later</b><small>Record as due</small></span><span class="radio-dot"></span></label></div></div>
+    </section>
+    <aside class="summary-panel"><div class="summary-head"><div><p class="eyebrow">BILL SUMMARY</p><h2>Order total</h2></div><span class="summary-mark">✳</span></div><div class="summary-lines"><div><span>Subtotal</span><b id="subtotal">₹0.00</b></div><div id="discountLine" class="hidden"><span>Discount</span><b id="discountAmount">−₹0.00</b></div><div id="taxLine" class="hidden"><span>GST</span><b id="taxAmount">₹0.00</b></div></div><div class="total-row"><span>Total due</span><strong id="total">₹0.00</strong></div><p class="tax-note" id="taxNote">Taxes not included</p><button class="primary-button" id="completeBill">Complete bill <span>→</span></button><button class="secondary-button" id="clearBill">Clear bill</button><div class="secure-note"><span>▣</span> Your bills are saved on this device</div></aside>
+  </main>
+  <main class="database-page hidden" id="databasePage">
+    <div class="page-heading"><div><p class="eyebrow">YOUR RECORDS</p><h1>Bill database</h1><p class="muted">Saved invoices on this device.</p></div><button class="back-button" id="backToBilling">← New bill</button></div>
+    <div class="database-tabs"><button class="database-tab active" data-db-tab="bills">Bills</button><button class="database-tab" data-db-tab="products">Products &amp; stock</button></div>
+    <section class="database-card" id="billsView"><div class="database-toolbar"><div class="database-count"><strong id="databaseCount">0</strong><span>saved bills</span></div><input id="billSearch" type="search" placeholder="Search invoice, customer or phone…" aria-label="Search saved bills" /></div><div class="database-table-wrap"><table class="database-table"><thead><tr><th>INVOICE</th><th>DATE</th><th>CUSTOMER</th><th>ITEMS</th><th>PAYMENT</th><th class="right">TOTAL</th></tr></thead><tbody id="billsBody"></tbody></table><div class="database-empty" id="databaseEmpty"><span>▤</span><b>No bills saved yet</b><small>Completed bills will show up here.</small></div></div></section>
+    <section class="database-card hidden" id="productsView"><div class="database-toolbar"><div class="database-count"><strong id="productCount">0</strong><span>products in catalog</span></div><input id="productSearch" type="search" placeholder="Search products…" aria-label="Search products" /></div><form class="product-form" id="productForm"><label>Product name<input id="newProductName" required placeholder="e.g. USB-C charger" /></label><label>SKU / model<input id="newProductSku" placeholder="Optional" /></label><label>Sale price (₹)<input id="newProductPrice" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" /></label><label>Stock qty<input id="newProductStock" type="number" min="0" step="1" value="0" required inputmode="numeric" /></label><button class="add-button" type="submit">＋ Add product</button></form><div class="database-table-wrap"><table class="database-table product-table"><thead><tr><th>PRODUCT</th><th>SKU / MODEL</th><th>SALE PRICE</th><th>STOCK</th><th></th></tr></thead><tbody id="productsBody"></tbody></table><div class="database-empty" id="productsEmpty"><span>▦</span><b>No products saved yet</b><small>Add your first product to build your catalog.</small></div></div></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="settingsDialog"><form method="dialog" class="dialog-card"><button class="close-button" aria-label="Close">×</button><p class="eyebrow">PERSONALIZE</p><h2>Shop details</h2><p class="muted">These appear on your printed receipts.</p><label>Shop name<input id="shopName" placeholder="US Mobiles" /></label><label>Address<input id="shopAddress" placeholder="No:146, Akiland Complex, Thanjai Main Road, Thiruverumbur, Trichy - 620013" /></label><label>Phone number 1<input id="shopPhone" type="tel" placeholder="9944951104" /></label><label>Phone number 2<input id="shopPhone2" type="tel" placeholder="9791284444" /></label><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveSettings" value="save">Save details</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
