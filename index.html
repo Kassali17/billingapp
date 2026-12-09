@@ -10,7 +10,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="US Mobiles billing"><span class="brand-icon">US</span><span>US <span class="brand-light">Mobiles</span></span></a>
-    <div class="top-actions"><span class="today" id="today"></span><button class="nav-button" id="databaseBtn">▤ <span>Database</span></button><button class="icon-button" id="settingsBtn" title="Shop settings" aria-label="Shop settings">⚙</button></div>
+    <div class="top-actions"><span class="today" id="today"></span><span class="cloud-status local" id="cloudStatus">Local only</span><button class="nav-button" id="databaseBtn">▤ <span>Database</span></button><button class="icon-button" id="settingsBtn" title="Shop settings" aria-label="Shop settings">⚙</button></div>
   </header>
   <main class="layout" id="billingPage">
     <section class="work-area">
@@ -37,7 +37,10 @@
     <section class="database-card hidden" id="productsView"><div class="database-toolbar"><div class="database-count"><strong id="productCount">0</strong><span>products in catalog</span></div><input id="productSearch" type="search" placeholder="Search products…" aria-label="Search products" /></div><form class="product-form" id="productForm"><label>Product name<input id="newProductName" required placeholder="e.g. USB-C charger" /></label><label>SKU / model<input id="newProductSku" placeholder="Optional" /></label><label>Sale price (₹)<input id="newProductPrice" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" /></label><label>Stock qty<input id="newProductStock" type="number" min="0" step="1" value="0" required inputmode="numeric" /></label><button class="add-button" type="submit">＋ Add product</button></form><div class="database-table-wrap"><table class="database-table product-table"><thead><tr><th>PRODUCT</th><th>SKU / MODEL</th><th>SALE PRICE</th><th>STOCK</th><th>LAST UPDATED</th><th></th></tr></thead><tbody id="productsBody"></tbody></table><div class="database-empty" id="productsEmpty"><span>▦</span><b>No products saved yet</b><small>Add your first product to build your catalog.</small></div></div></section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="auth-gate hidden" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle"><form class="auth-card" id="authForm"><span class="brand-icon">US</span><p class="eyebrow">US MOBILES CLOUD</p><h2 id="authTitle">Sign in to your shop</h2><p class="muted">Use the same account on your phone and computer to share bills and stock.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required placeholder="you@example.com" /></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters" /></label><p class="auth-message" id="authMessage" role="status"></p><div class="auth-actions"><button class="primary-button" type="submit" id="signInBtn">Sign in</button><button class="secondary-button" type="button" id="signUpBtn">Create account</button></div></form></section>
   <dialog id="settingsDialog"><form method="dialog" class="dialog-card"><button class="close-button" aria-label="Close">×</button><p class="eyebrow">PERSONALIZE</p><h2>Shop details</h2><p class="muted">These appear on your printed receipts.</p><label>Shop name<input id="shopName" placeholder="US Mobiles" /></label><label>Address<input id="shopAddress" placeholder="No:146, Akiland Complex, Thanjai Main Road, Thiruverumbur, Trichy - 620013" /></label><label>Phone number 1<input id="shopPhone" type="tel" placeholder="9944951104" /></label><label>Phone number 2<input id="shopPhone2" type="tel" placeholder="9791284444" /></label><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveSettings" value="save">Save details</button></div></form></dialog>
-  <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="cloud.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
