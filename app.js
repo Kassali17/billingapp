@@ -1,4 +1,5 @@
-await window.Cloud.initialize();
+try { await window.Cloud?.initialize?.(); }
+catch (error) { console.error('Cloud startup failed; continuing in local mode:', error); }
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 let items=[];let nextInvoice=Number(localStorage.getItem('mintbill-next')||1);let invoice=nextInvoice;
 const defaultShop={name:'US Mobiles',tagline:'All Brand Mobile Sales & Service',address:'No:146, Akiland Complex, Thanjai Main Road, Thiruverumbur, Trichy - 620013',phone:'9944951104',phone2:'9791284444'};
