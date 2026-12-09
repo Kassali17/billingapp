@@ -7,7 +7,9 @@ window.Cloud = (() => {
 
   function setStatus(label, state) {
     const badge = document.querySelector('#cloudStatus');
-    if (badge) { badge.textContent = label; badge.className = `cloud-status ${state}`; }
+    if (badge) { badge.textContent = label; badge.className = `cloud-status ${state}`; badge.title = label; }
+    const message = document.querySelector('#storageMessage');
+    if (message) message.textContent = state === 'connected' ? 'Bills sync across signed-in devices' : state === 'error' ? 'Cloud setup needs attention' : 'Saved on this device';
   }
   function localSnapshot() {
     const result = {};
