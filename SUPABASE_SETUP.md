@@ -23,8 +23,12 @@ window.USM_SUPABASE_CONFIG = {
 
 The publishable key is designed for browser use when the supplied row-level security policies are active. Never paste a service role key into the app.
 
-## 4. Run or host the app
+## 4. Host the app on GitHub Pages
 
-Serve the folder over HTTP or HTTPS (for example, use a static site host); do not open `index.html` directly as a `file://` URL. In Supabase **Authentication → URL Configuration**, set the app's site URL and allowed redirect URL. If email confirmations are enabled, confirm the account email after selecting **Create account**, then return to the app and sign in.
+In the repository, open **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**, and save. The included `.github/workflows/deploy-pages.yml` deploys the site after each push to `main`. The site URL will be `https://kassali17.github.io/billingapp/` once the workflow succeeds.
 
-The app shows **Cloud connected** when Supabase is active. If the project settings are still placeholders, it remains in **Local only** mode. Existing local bills and products are copied into the signed-in account the first time it connects.
+## 5. Configure the app URL in Supabase
+
+In Supabase **Authentication → URL Configuration**, set the site URL and allowed redirect URL to `https://kassali17.github.io/billingapp/`. If email confirmations are enabled, confirm the account email after selecting **Create account**, then return to the app and sign in.
+
+Use the GitHub Pages HTTPS link on each phone or computer and sign in with the same account. The app shows **Cloud connected** when Supabase is active. If the project settings are still placeholders, it remains in **Local only** mode. Existing local bills and products are copied into the signed-in account the first time it connects.
