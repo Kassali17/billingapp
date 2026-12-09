@@ -1,5 +1,6 @@
 try { await window.Cloud?.initialize?.(); }
 catch (error) { console.error('Cloud startup failed; continuing in local mode:', error); }
+await window.Passcode?.initialize?.();
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 let items=[];let nextInvoice=Number(localStorage.getItem('mintbill-next')||1);let invoice=nextInvoice;
 const defaultShop={name:'US Mobiles',tagline:'All Brand Mobile Sales & Service',address:'No:146, Akiland Complex, Thanjai Main Road, Thiruverumbur, Trichy - 620013',phone:'9944951104',phone2:'9791284444'};
@@ -38,3 +39,5 @@ function normalizeCompanyName(value){return String(value||'').toLowerCase().repl
 function fillCompanyOldBalance(){const name=normalizeCompanyName($('#purchaseCompany').value);const previous=name?getPurchases().find(p=>normalizeCompanyName(p.company)===name):null;$('#purchaseOldBalance').value=previous?previous.balanceAmount:'0';updatePurchaseBalance()}
 $('#purchaseCompany').addEventListener('input',fillCompanyOldBalance);$('#purchaseCompany').addEventListener('change',fillCompanyOldBalance);
 $('#purchaseForm').addEventListener('submit',event=>{event.preventDefault();const company=$('#purchaseCompany').value.trim(),oldBalance=Number($('#purchaseOldBalance').value||0),purchaseAmount=Number($('#purchaseAmount').value||0),giveAmount=Number($('#purchasePaid').value||0);if(!company||oldBalance<0||purchaseAmount<0||giveAmount<0){toast('Enter valid company and amount details.');return}if(purchaseAmount===0&&giveAmount===0){toast('Enter a purchase or payment amount.');return}const createdAt=new Date().toISOString(),purchases=getPurchases();purchases.unshift({id:String(Date.now()),company,oldBalance,purchaseAmount,giveAmount,balanceAmount:oldBalance+purchaseAmount-giveAmount,createdAt});localStorage.setItem('mintbill-purchases',JSON.stringify(purchases));event.target.reset();$('#purchaseOldBalance').value='0';$('#purchaseAmount').value='0';$('#purchasePaid').value='0';renderPurchaseLedger();toast('Purchase details saved.')});
+
+$('#lockNowBtn').addEventListener('click',()=>window.Passcode.lock());
