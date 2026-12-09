@@ -1,5 +1,5 @@
 window.Cloud = (() => {
-  const storageKeys = ['mintbill-next', 'mintbill-shop', 'mintbill-bills', 'mintbill-products'];
+  const storageKeys = ['mintbill-next', 'mintbill-shop', 'mintbill-bills', 'mintbill-products', 'mintbill-purchases'];
   let client = null, ownerId = null, applyingRemote = false, writeTimer = null;
   const config = window.USM_SUPABASE_CONFIG || {};
   const configured = /^https:\/\/.+\.supabase\.co$/.test(config.url || '') &&
