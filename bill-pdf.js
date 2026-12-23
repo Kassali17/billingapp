@@ -48,7 +48,7 @@ window.BillingPdf = (() => {
     drawText(452, y, 9, 'AMOUNT', true, '#52637D'); y -= 10;
     commands.push(`q 0.85 G 0.5 w 44 ${y} m 551 ${y} l S Q`); y -= 16;
     data.items.forEach(item => {
-      const lines = wrap(item.name, 48);
+      const lines = wrap(`${item.type === 'service' ? 'Service' : 'Product'}: ${item.name}`, 48);
       drawText(44, y, 9, lines[0]);
       drawText(390, y, 9, String(item.qty));
       drawText(452, y, 9, safe(`Rs ${Number(item.price * item.qty).toFixed(2)}`));
